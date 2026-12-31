@@ -1,0 +1,9 @@
+/library/
+/covers/
+/books.js
+*.pdf
+*.epub
+*.docx
+.env*
+__pycache__/
+Qorshaha-Dhigan.html
