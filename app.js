@@ -5,13 +5,15 @@ let saved=read('saved'),recent=read('recent'),mode=0,filter='Dhammaan',limit=24,
 const picks=books.map((b,i)=>i).filter(i=>books[i].c).slice(0,3),order=[73,21,41,44,65,39,47,5,19,92,91,17,93,11,74,84,88,89]
 const cats=['Dhammaan','Suugaan','Horumarinta nafta','Diin','Ganacsi','Waxbarasho','EPUB','DOCX','Hubin']
 const category=t=>/salaa|islaam|islam|qura|saka[dt]|nabi|caqiid|soonk|tafsi|tafsee|qabr|allaah|xadiis|diin|qadri|selaf|qiyaam|jann|akhira|aakhira|qudu|muslim|duco|jimcah|layla|kariim|soonka/i.test(t)?3:/maalgel|hodan|lacag|money|ganac|forex|crypto|suuq|rich dad|mashruuc|iibi|business|dhaqaal/i.test(t)?4:/nafta|maskax|habits|maanka|wahsi|awood|waaberi|riyad|caado|guush|routine|plan|challenge|day|power|guul|farsamo|horumar|walbahaar|isbed|xasuust|5am|talooyin/i.test(t)?2:/barash|cilmi|aqoon|qaamuus|network|computer|qalin|research|afka|luuqad|xarf|dugsi|carabi|akhris|qoraal|adobe|text|style|taariikh|sooyaal|naxw|arday|writing|study|graphic|font|photoshop|dastuur/i.test(t)?5:1
-const library=books.map((b,i)=>({...b,i,cat:cats[category(b.t)]})).sort((a,b)=>(a.status?1000:order.includes(a.i)?order.indexOf(a.i):100)-(b.status?1000:order.includes(b.i)?order.indexOf(b.i):100))
+const library=books.map((b,i)=>({...b,i,cat:cats[category(b.t)]})).sort((a,b)=>Number(!!b.featured)-Number(!!a.featured)||(a.status?1000:order.includes(a.i)?order.indexOf(a.i):100)-(b.status?1000:order.includes(b.i)?order.indexOf(b.i):100))
 function cover(b){
+ if(b.landscape)return '<span class="cover landscape"><img src="'+b.c+'" alt=""></span>'
  if(b.artist)return '<span class="cover illustrated tone'+(b.i%5)+'"><img loading="lazy" alt="" src="'+b.c+'"><span>'+esc(b.t)+'</span></span>'
  const preview=b.file&&!b.c?' data-preview="'+b.i+'"':''
  return '<span class="cover tone'+(b.i%5)+'"'+preview+'>'+(b.c?'<img loading="lazy" alt="" src="'+b.c+'">':'<b>✦<br><br>'+esc(b.t)+'</b>')+'</span>'
 }
 function credit(b){
+ if(b.altTitle)return '<p>'+esc(b.altTitle)+' · Soomaali / English</p>'
  if(!b.artist)return ''
  return '<p class="credit">'+(english?'Illustration by ':'Sawirka waxaa sameeyey ')+esc(b.artist)+' · <a href="'+b.license+'" target="_blank" rel="noreferrer">'+b.cc+'</a></p>'
 }

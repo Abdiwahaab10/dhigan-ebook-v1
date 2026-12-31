@@ -6,7 +6,7 @@ function rankBooks(list,query){
  return list.map(book=>{
   if(!indexCache.has(book.id)){
    const title=normalizeQuery(book.t)
-   const keywords=normalizeQuery([title,book.cat,en[book.cat],book.f,decodeURIComponent(book.u.split('/').pop())].join(' '))
+   const keywords=normalizeQuery([title,book.altTitle,book.alias,book.cat,en[book.cat],book.f,decodeURIComponent(book.u.split('/').pop())].join(' '))
    indexCache.set(book.id,{title,keywords})
   }
   const {title,keywords}=indexCache.get(book.id)

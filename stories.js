@@ -241,8 +241,11 @@ window.stories=[
   "by/4.0"
  ]
 ]
-const books=window.dhiganBooks?.length?window.dhiganBooks:window.stories.map(([code,t,artist,terms],i)=>({
- id:'story-'+code,i,t,artist,u:'https://www.storybookscanada.ca/stories/so/'+code+'/',
+const books=window.dhiganBooks?.length?window.dhiganBooks:[{
+ id:'ayaan-lost-kitten',i:0,t:'Ayaan iyo Bisaddii Luntay',altTitle:'Ayaan and the Lost Kitten',alias:'Ayaan iyo Bisadii Luntay',
+ u:'Ayaan_iyo_Bisaddii_Luntay.pdf',f:'PDF',p:24,s:4.7,c:'illustrations/ayaan.jpg',som:true,landscape:true,featured:true
+},...window.stories.map(([code,t,artist,terms],i)=>({
+ id:'story-'+code,i:i+1,t,artist,u:'https://www.storybookscanada.ca/stories/so/'+code+'/',
  license:'https://creativecommons.org/licenses/'+terms+'/',cc:'CC '+terms.replace('/',' ').toUpperCase(),
  f:'Web',p:0,c:'illustrations/'+code+'.jpg',som:true
-}))
+}))]
