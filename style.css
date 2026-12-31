@@ -230,3 +230,10 @@ header nav #tabs>.on{box-shadow:none;color:var(--ink)}
  #tabs>*::after,#numbers>div{transition:none}
  #benefits article:hover,#benefits article:hover svg,#explore:hover{transform:none}
 }
+#importBooks:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:24px;padding:18px 22px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+#importBooks div{flex:1 1 320px}
+#importBooks p{font-size:14px;color:var(--mut);line-height:1.5;margin:5px 0 0}
+#importBooks button{padding:11px 16px;border-radius:24px;border:1px solid var(--line);font-size:14px;font-weight:bold}
+#importBooks #folderBtn,#importBooks button:hover{background:var(--green);color:white}
+#importBooks button:hover{transform:translateY(-2px);box-shadow:0 4px 10px #0002}
+#numbers{grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr))}

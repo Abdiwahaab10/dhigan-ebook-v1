@@ -6,6 +6,8 @@ Dhigan is an offline personal ebook library in Somali and English. Search by tit
 
 Dhigan waa maktabad aad ku maamulan karto buugaagtaada adigoo adeegsanaya Soomaali ama English.
 
+The online edition links to 40 Somali stories at [Storybooks Canada](https://www.storybookscanada.ca/stories/so/). Choose files or a folder to add local books for this tab until reload. No files are uploaded.
+
 ## Use your own books
 
 1. Install Python 3.11 or newer, Pillow and Poppler. On Ubuntu use `sudo apt install python3 python3-pil poppler-utils`.

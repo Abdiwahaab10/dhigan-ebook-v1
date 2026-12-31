@@ -9,8 +9,8 @@ const features = [
  'Dib ugu noqo buuggii aad furtay','Haddii aad illowdo cinwaanka, fur Dhowaan. Buuggii kuugu dambeeyey ayaa liiska ugu horreeya.',
  'Find your way back','Forgot the title? Open Recent to see the books you opened, starting with the most recent one.'],
  ['M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1ZM12 6v15',
- 'Akhri internet la’aan','Buugaagtu waxay ku jiraan kombiyuutarkaaga. PDF-ka waxaad ka furi kartaa browser-ka, EPUB iyo DOCX-na barnaamij ku habboon.',
- 'Read offline','Your books stay on your computer. Open PDFs in your browser and use a compatible app for EPUB and DOCX files.'],
+ 'Fur faylashaada','Buugaagtu waxay ku jiraan kombiyuutarkaaga. PDF-ka waxaad ka furi kartaa browser-ka, EPUB iyo DOCX-na barnaamij ku habboon.',
+ 'Open local files','Your books stay on your computer. Open PDFs in your browser and use a compatible app for EPUB and DOCX files.'],
  ['M2 5h12M8 2v3M12 5Q10 14 2 17M5 8q2 5 7 7M12 22l5-13 5 13M14 18h6',
  'Dooro luqadda kuu fudud','Hal taabasho ku kala beddel Soomaali iyo English. Cinwaannada iyo qoraalka buug kastaa waxay ku sii jiraan afkii lagu qoray.',
  'Switch languages','Choose Somali or English for the interface. Book titles and contents stay in their original language.'],
@@ -44,7 +44,7 @@ function drawAbout(){
  $('headline').textContent=pick('Buugaagtaada, hal meel.','Your books, all in one place.')
  $('lead').textContent=pick('Dhigan waa maktabaddaada gaarka ah. Ka dhex raadi buugaagtaada, dooro kuwa aad rabto inaad akhrido, kuna noqo kuwii aad hore u furtay.','Dhigan is your personal library. Search your collection, save your next read and return to books you’ve opened before.')
  $('explore').textContent=pick('Fur maktabadda →','Explore the library →')
- $('numbers').innerHTML=['','PDF','EPUB','DOCX'].map(f=>'<div><b data-target="'+books.filter(b=>!f||b.f===f).length+'">0</b>'+(f||pick('Fayl guud ahaan','Total files'))+'</div>').join('')
+ $('numbers').innerHTML=['',...(books.some(b=>b.f==='Web')?['Web']:[]),'PDF','EPUB','DOCX'].map(f=>'<div><b data-target="'+books.filter(b=>!f||b.f===f).length+'">0</b>'+(f||pick('Wadarta buugaagta','Total books'))+'</div>').join('')
  $('strengths').textContent=pick('Maxaad ku qaban kartaa Dhigan?','What can you do with Dhigan?')
  $('benefits').innerHTML=features.map(([path,so,desc,en,body])=>`<article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg><h3>${pick(so,en)}</h3><p>${pick(desc,body)}</p></article>`).join('')
  $('note').textContent=pick('Liiskaaga iyo taariikhda akhrisku waxay ku kaydsan yihiin browser-kan. Haddii aad tirtirto xogtiisa, liisaskaas way lumi karaan, balse faylashaadu way kuu hadhayaan.','Your saved list and reading history live in this browser. Clearing browser data can remove those lists, but your book files stay on your computer.')
