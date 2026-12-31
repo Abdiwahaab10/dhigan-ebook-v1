@@ -2,181 +2,247 @@
 window.stories=[
  [
   "0087",
-  "Waxaan jeclahay in aan aqriyo!"
+  "Waxaan jeclahay in aan aqriyo!",
+  "Wiehan de Jager",
+  "by/3.0"
  ],
  [
   "0327",
-  "Xayawaan tirin"
+  "Xayawaan tirin",
+  "Rob Owen",
+  "by/3.0"
  ],
  [
   "0030",
-  "Dareen"
+  "Dareen",
+  "Kathy Arbuckle, Ingrid Schechter",
+  "by-nc/3.0"
  ],
  [
   "0302",
-  "Dab"
+  "Dab",
+  "Rob Owen",
+  "by/3.0"
  ],
  [
   "0156",
-  "Yaxaaskii baahnaa"
+  "Yaxaaskii baahnaa",
+  "Wiehan de Jager",
+  "by/3.0"
  ],
  [
   "0002",
-  "Fiiri xayawaanada"
+  "Fiiri xayawaanada",
+  "Sandy Campbell",
+  "by-nc/3.0"
  ],
  [
   "0003",
-  "Dharka iskuulka"
+  "Dharka iskuulka",
+  "Mlungisi Dlamini, Ingrid Schechter",
+  "by-nc/3.0"
  ],
  [
   "0120",
-  "Timo"
+  "Timo",
+  "Bronwen Heath, Ingrid Schechter",
+  "by-nc/3.0"
  ],
  [
   "0271",
-  "Labo"
+  "Labo",
+  "Richard MacIntosh",
+  "by-nc/3.0"
  ],
  [
   "0231",
-  "Buugi cimilida"
+  "Buugi cimilida",
+  "Sandra McDougall, Ingrid Schechter",
+  "by-nc/3.0"
  ],
  [
   "0129",
-  "Walal yar oo caajislow ah"
+  "Walal yar oo caajislow ah",
+  "Mlungisi Dlamini, Ingrid Schechter",
+  "by-nc/3.0"
  ],
  [
   "0067",
-  "Karin"
+  "Karin",
+  "Kathy Arbuckle, Ingrid Schechter",
+  "by-nc/3.0"
  ],
  [
   "0008",
-  "Maxaad samaynaysaa?"
+  "Maxaad samaynaysaa?",
+  "Wiehan de Jager",
+  "by/3.0"
  ],
  [
   "0009",
-  "Aaway yaanyuurtaydii?"
+  "Aaway yaanyuurtaydii?",
+  "Bronwen Heath, Ingrid Schechter",
+  "by-nc/3.0"
  ],
  [
   "0112",
-  "Jirkeyga"
+  "Jirkeyga",
+  "Mlungisi Dlamini, Ingrid Schechter",
+  "by-nc/3.0"
  ],
  [
   "0111",
-  "Waa maxay sababta aysan jeerta ulahayn timo"
+  "Waa maxay sababta aysan jeerta ulahayn timo",
+  "Carol Liddiment",
+  "by/3.0"
  ],
  [
   "0337",
-  "Carruur xabkeed"
+  "Carruur xabkeed",
+  "Wiehan de Jager",
+  "by/3.0"
  ],
  [
   "0210",
-  "Tingi iyo lo’dii"
+  "Tingi iyo lo’dii",
+  "Ingrid Schechter",
+  "by/3.0"
  ],
  [
   "0296",
-  "Tom muus iibiyaha"
+  "Tom muus iibiyaha",
+  "Zablon Alex Nguku",
+  "by/4.0"
  ],
  [
   "0027",
-  "Go’aan"
+  "Go’aan",
+  "Vusi Malindi",
+  "by/4.0"
  ],
  [
   "0342",
-  "Ciqaab"
+  "Ciqaab",
+  "Melany Pietersen",
+  "by/3.0"
  ],
  [
   "0089",
-  "Kalaay waxay la hadashaa dhirta"
+  "Kalaay waxay la hadashaa dhirta",
+  "Jesse Pietersen",
+  "by/4.0"
  ],
  [
   "0234",
-  "Andiswa xidig kubadda cagta"
+  "Andiswa xidig kubadda cagta",
+  "Eden Daniels",
+  "by-nc/3.0"
  ],
  [
   "0001",
-  "Nin aad u dheer"
+  "Nin aad u dheer",
+  "Catherine Groenewald",
+  "by/3.0"
  ],
  [
   "0095",
-  "Zama waa mid aad u wanaagsan!"
+  "Zama waa mid aad u wanaagsan!",
+  "Vusi Malindi",
+  "by/3.0"
  ],
  [
   "0004",
-  "Ri, Eey iyo Sac"
+  "Ri, Eey iyo Sac",
+  "Marleen Visser, Ingrid Schechter",
+  "by/3.0"
  ],
  [
   "0201",
-  "Ilmo dameer ah"
+  "Ilmo dameer ah",
+  "Meghan Judge",
+  "by/4.0"
  ],
  [
   "0006",
-  "Anansi iyo xikmad"
+  "Anansi iyo xikmad",
+  "Wiehan de Jager",
+  "by/3.0"
  ],
  [
   "0110",
-  "Mir yar: Sheekadii Wangari Mathaay"
+  "Mir yar: Sheekadii Wangari Mathaay",
+  "Maya Marshak",
+  "by/4.0"
  ],
  [
   "0158",
-  "Digaagad iyo Galayr"
+  "Digaagad iyo Galayr",
+  "Wiehan de Jager",
+  "by/3.0"
  ],
  [
   "0324",
-  "Maalintii aan ka tagay guriga een magalada aaday"
+  "Maalintii aan ka tagay guriga een magalada aaday",
+  "Brian Wambi",
+  "by/4.0"
  ],
  [
   "0141",
-  "Digaag iyo hangaraarac"
+  "Digaag iyo hangaraarac",
+  "Magriet Brink",
+  "by/3.0"
  ],
  [
   "0066",
-  "Nozibele iyo saddexdii timo"
+  "Nozibele iyo saddexdii timo",
+  "Wiehan de Jager",
+  "by/3.0"
  ],
  [
   "0315",
-  "Heestii Sakima"
+  "Heestii Sakima",
+  "Peris Wachuka",
+  "by/4.0"
  ],
  [
   "0291",
-  "Waxa ay Vusi walaashiis tiri"
+  "Waxa ay Vusi walaashiis tiri",
+  "Wiehan de Jager",
+  "by/3.0"
  ],
  [
   "0072",
-  "Aargoosigii shimbir-malabka"
+  "Aargoosigii shimbir-malabka",
+  "Wiehan de Jager",
+  "by/3.0"
  ],
  [
   "0294",
-  "Mooskii ayeeyo"
+  "Mooskii ayeeyo",
+  "Catherine Groenewald",
+  "by/3.0"
  ],
  [
   "0243",
-  "Fasaxyadii lala joogay ayeeyo"
+  "Fasaxyadii lala joogay ayeeyo",
+  "Catherine Groenewald",
+  "by/4.0"
  ],
  [
   "0052",
-  "Simbegwire"
+  "Simbegwire",
+  "Benjamin Mitchley",
+  "by/3.0"
  ],
  [
   "0262",
-  "Magozwe"
+  "Magozwe",
+  "Wiehan de Jager",
+  "by/4.0"
  ]
 ]
-
-function storyCover(title,i){
- const colors=['#174c48','#873b2d','#223d67','#703557','#365835','#734220']
- const lines=['']
- for(const word of title.split(' ')){
-  if(lines.at(-1).length+word.length>15 && lines.at(-1))lines.push('')
-  lines[lines.length-1]=(lines.at(-1)+' '+word).trim()
- }
- const svg='<svg xmlns="http://www.w3.org/2000/svg" width="300" height="440" viewBox="0 0 300 440">'+
- '<rect width="300" height="440" fill="'+colors[i%6]+'"/><circle cx="'+(90+i%5*30)+'" cy="302" r="68" fill="#ffcb72"/>'+
- '<path fill="#ffffff44" d="M0 340 Q120 220 300 350V440H0Z"/><path fill="#0005" d="M0 330 Q150 410 300 275V440H0Z"/>'+
- '<g text-anchor="middle" fill="#fff5d9"><text x="150" y="45" font-family="sans-serif" font-size="15" letter-spacing="4">SHEEKO</text>'+
- lines.map((s,j)=>'<text x="150" y="'+(151+(j-(lines.length-1)/2)*35)+'" font-family="serif" font-weight="bold" font-size="'+Math.min(31,425/s.length)+'">'+s.replaceAll('&','&amp;').replaceAll('<','&lt;')+'</text>').join('')+
- '<text x="150" y="411" font-family="sans-serif" font-size="15">Storybooks Canada</text></g></svg>'
- return 'data:image/svg+xml,'+encodeURIComponent(svg)
-}
-const books=window.dhiganBooks?.length?window.dhiganBooks:window.stories.map(([code,t],i)=>({
- id:'story-'+code,t,u:'https://www.storybookscanada.ca/stories/so/'+code+'/',f:'Web',p:0,c:storyCover(t,i),som:true
+const books=window.dhiganBooks?.length?window.dhiganBooks:window.stories.map(([code,t,artist,terms],i)=>({
+ id:'story-'+code,i,t,artist,u:'https://www.storybookscanada.ca/stories/so/'+code+'/',
+ license:'https://creativecommons.org/licenses/'+terms+'/',cc:'CC '+terms.replace('/',' ').toUpperCase(),
+ f:'Web',p:0,c:'illustrations/'+code+'.jpg',som:true
 }))

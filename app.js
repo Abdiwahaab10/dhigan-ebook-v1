@@ -6,7 +6,15 @@ const picks=books.map((b,i)=>i).filter(i=>books[i].c).slice(0,3),order=[73,21,41
 const cats=['Dhammaan','Suugaan','Horumarinta nafta','Diin','Ganacsi','Waxbarasho','EPUB','DOCX','Hubin']
 const category=t=>/salaa|islaam|islam|qura|saka[dt]|nabi|caqiid|soonk|tafsi|tafsee|qabr|allaah|xadiis|diin|qadri|selaf|qiyaam|jann|akhira|aakhira|qudu|muslim|duco|jimcah|layla|kariim|soonka/i.test(t)?3:/maalgel|hodan|lacag|money|ganac|forex|crypto|suuq|rich dad|mashruuc|iibi|business|dhaqaal/i.test(t)?4:/nafta|maskax|habits|maanka|wahsi|awood|waaberi|riyad|caado|guush|routine|plan|challenge|day|power|guul|farsamo|horumar|walbahaar|isbed|xasuust|5am|talooyin/i.test(t)?2:/barash|cilmi|aqoon|qaamuus|network|computer|qalin|research|afka|luuqad|xarf|dugsi|carabi|akhris|qoraal|adobe|text|style|taariikh|sooyaal|naxw|arday|writing|study|graphic|font|photoshop|dastuur/i.test(t)?5:1
 const library=books.map((b,i)=>({...b,i,cat:cats[category(b.t)]})).sort((a,b)=>(a.status?1000:order.includes(a.i)?order.indexOf(a.i):100)-(b.status?1000:order.includes(b.i)?order.indexOf(b.i):100))
-function cover(b){return '<span class="cover">'+(b.c?'<img loading="lazy" alt="" src="'+b.c+'">':'<b>✦<br><br>'+esc(b.t)+'</b>')+'</span>'}
+function cover(b){
+ if(b.artist)return '<span class="cover illustrated tone'+(b.i%5)+'"><img loading="lazy" alt="" src="'+b.c+'"><span>'+esc(b.t)+'</span></span>'
+ const preview=b.file&&!b.c?' data-preview="'+b.i+'"':''
+ return '<span class="cover tone'+(b.i%5)+'"'+preview+'>'+(b.c?'<img loading="lazy" alt="" src="'+b.c+'">':'<b>✦<br><br>'+esc(b.t)+'</b>')+'</span>'
+}
+function credit(b){
+ if(!b.artist)return ''
+ return '<p class="credit">'+(english?'Illustration by ':'Sawirka waxaa sameeyey ')+esc(b.artist)+' · <a href="'+b.license+'" target="_blank" rel="noreferrer">'+b.cc+'</a></p>'
+}
 function meta(b){if(b.f==='Web')return 'Storybooks Canada · SO / EN';return b.f+(b.p?' · '+b.p+(english?(b.p===1?' page':' pages'):' bog'):'')+(b.status?' · '+tr(b.status):'')}
 function feature(){
  if(!picks.length){
@@ -15,7 +23,7 @@ function feature(){
  }
  const b=books[picks[slide]]
  $('feature').innerHTML='<small>✦ &nbsp; '+tr('BUUGGA XULASHADA')+'</small><h1>'+esc(b.t.split(' (')[0])+'</h1><p>'+tr(cats[category(b.t)])+' &nbsp; · &nbsp; '+meta(b)+'</p><button class="cta" data-open="'+picks[slide]+'">'+tr('Eeg buugga')+' &nbsp; →</button>'
- $('art').innerHTML=(picks.length===3?[picks[(slide+1)%3],picks[slide],picks[(slide+2)%3]]:picks).map(i=>'<button data-open="'+i+'"><img src="'+books[i].c+'" alt="'+esc(books[i].t)+'"></button>').join('')
+ $('art').innerHTML=(picks.length===3?[picks[(slide+1)%3],picks[slide],picks[(slide+2)%3]]:picks).map(i=>'<button data-open="'+i+'" aria-label="'+esc(books[i].t).replaceAll('"','&quot;')+'">'+cover(books[i])+'</button>').join('')
  $('dots').innerHTML=picks.map((_,i)=>'<button aria-label="'+tr('Xulashada')+' '+(i+1)+'" data-slide="'+i+'" class="'+(slide===i?'on':'')+'"></button>').join('')
 }
 function render(reset=true){
@@ -50,14 +58,17 @@ function render(reset=true){
  else if($('sort').value==='pages')list.sort((a,b)=>b.p-a.p)
  else if(mode===2)list.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id))
  $('title').innerHTML=(term?tr('Natiijooyinka'):tr(['Buugaagta','Kaydkayga','Dhowaan la furay'][mode]))+' <span>('+list.length+')</span>'
+ previewObserver.disconnect()
  $('grid').innerHTML=list.slice(0,limit).map(b=>'<article><button class="book" data-open="'+b.i+'">'+cover(b)+'<strong>'+esc(b.t)+'</strong><span class="meta">'+meta(b)+'</span></button><button aria-label="'+(saved.includes(b.id)?tr('Ka saar kaydka'):tr('Kaydi'))+'" data-save="'+b.i+'" class="save '+(saved.includes(b.id)?'saved':'')+'"><svg viewBox="0 0 24 24"><path d="M5 4Q5 2 7 2H17Q19 2 19 4V21L12 16L5 21Z"/></svg></button></article>').join('')||'<p style="grid-column:1/-1">'+(term||filter!==cats[0]?tr('Wax buug ah lama helin.'):mode===1?tr('Riix astaanta kaydinta ee buugga aad jeceshahay.'):tr('Buugaagta aad furto ayaa halkan ka muuqan doona.'))+'</p>'
  $('more').hidden=list.length<=limit
+ observePreviews($('grid'))
  updateSearch(list,term)
 }
 function show(i){
  const b=books[i],d=$('detail')
- d.innerHTML='<button class="close" aria-label="'+tr('Xir')+'">×</button><div class="info">'+cover(b)+'<div><h2 id="bookTitle">'+esc(b.t)+'</h2><p>'+meta(b)+(b.f==='Web'?'':' · '+b.s+' MB')+'</p>'+(b.f!=='PDF'&&b.f!=='Web'?'<p>'+tr('Ku fur barnaamijka akhriya')+' '+b.f+'.</p>':'')+'<div class="actions">'+(b.status==='Fayl madhan'?'':'<a class="cta" data-read="'+i+'" href="'+b.u+'" '+(b.f==='Web'?'target="_blank" rel="noreferrer">'+(english?'Read story':'Akhri sheekada')+' ↗':b.f==='PDF'?'target="_blank" rel="noopener">'+tr('Fur PDF')+' ↗':'download="'+esc(b.t).replaceAll('"','&quot;')+'.'+b.f.toLowerCase()+'">'+tr('Soo dejiso')+'')+'</a>')+'<button data-save="'+i+'">'+(saved.includes(b.id)?tr('Ka saar kaydka'):tr('Kaydi'))+'</button></div></div></div>'
+ d.innerHTML='<button class="close" aria-label="'+tr('Xir')+'">×</button><div class="info">'+cover(b)+'<div><h2 id="bookTitle">'+esc(b.t)+'</h2><p>'+meta(b)+(b.f==='Web'?'':' · '+b.s+' MB')+'</p>'+(b.f!=='PDF'&&b.f!=='Web'?'<p>'+tr('Ku fur barnaamijka akhriya')+' '+b.f+'.</p>':'')+credit(b)+'<div class="actions">'+(b.status==='Fayl madhan'?'':'<a class="cta" data-read="'+i+'" href="'+b.u+'" '+(b.f==='Web'?'target="_blank" rel="noreferrer">'+(english?'Read story':'Akhri sheekada')+' ↗':b.f==='PDF'?'target="_blank" rel="noopener">'+tr('Fur PDF')+' ↗':'download="'+esc(b.t).replaceAll('"','&quot;')+'.'+b.f.toLowerCase()+'">'+tr('Soo dejiso')+'')+'</a>')+'<button data-save="'+i+'">'+(saved.includes(b.id)?tr('Ka saar kaydka'):tr('Kaydi'))+'</button></div></div></div>'
  if(!d.open)d.showModal()
+ observePreviews(d)
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('button,a');if(!a)return
@@ -118,7 +129,7 @@ for(const key of ['folder','files']){
    const f=file.name.split('.').pop().toUpperCase()
    const t=file.name.replace(/\.[^.]+$/,'').replace(/@somali(library|books)\s*[-_]?/ig,'').replaceAll('_',' ').trim()||file.name
    const blob=file.slice(0,file.size,f==='PDF'?'application/pdf':'application/octet-stream')
-   const b={id,t,f,u:URL.createObjectURL(blob),s:(file.size/1048576).toFixed(1),c:'',p:0}
+   const b={id,t,f,i:books.length,file:f==='PDF',u:URL.createObjectURL(blob),s:(file.size/1048576).toFixed(1),c:'',p:0}
    added.push({...b,i:books.length,cat:cats[category(t)]})
    books.push(b)
   }
